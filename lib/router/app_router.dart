@@ -48,10 +48,7 @@ GoRouter createRouter(UserProvider user) {
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
       ),
-      GoRoute(
-        path: '/login',
-        builder: (context, state) => const LoginScreen(),
-      ),
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
         path: '/register',
         builder: (context, state) => const RegistrationScreen(),
@@ -61,24 +58,30 @@ GoRouter createRouter(UserProvider user) {
         builder: (context, state, navigationShell) =>
             MainShell(navigationShell: navigationShell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/',
-              builder: (context, state) => const HomeScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/schedule',
-              builder: (context, state) => const ScheduleScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/profile',
-              builder: (context, state) => const ProfileScreen(),
-            ),
-          ]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/schedule',
+                builder: (context, state) => const ScheduleScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/profile',
+                builder: (context, state) => const ProfileScreen(),
+              ),
+            ],
+          ),
         ],
       ),
       GoRoute(
@@ -103,8 +106,7 @@ GoRouter createRouter(UserProvider user) {
       ),
       GoRoute(
         path: '/success',
-        redirect: (context, state) =>
-            state.extra is PaymentResult ? null : '/',
+        redirect: (context, state) => state.extra is PaymentResult ? null : '/',
         builder: (context, state) =>
             SuccessScreen(result: state.extra! as PaymentResult),
       ),
@@ -125,10 +127,7 @@ GoRouter createRouter(UserProvider user) {
         path: '/bookings',
         builder: (context, state) => const BookingsScreen(),
       ),
-      GoRoute(
-        path: '/scan',
-        builder: (context, state) => const ScanScreen(),
-      ),
+      GoRoute(path: '/scan', builder: (context, state) => const ScanScreen()),
     ],
   );
 }

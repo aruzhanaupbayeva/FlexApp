@@ -21,7 +21,12 @@ void main() {
       {'id': 1, 'name': 'Aigerim S.', 'rating': 4.9},
     ],
     'memberships': [
-      {'id': 1, 'name': 'Basic', 'price': 9990, 'features': ['Gym']},
+      {
+        'id': 1,
+        'name': 'Basic',
+        'price': 9990,
+        'features': ['Gym'],
+      },
     ],
   };
 
@@ -66,11 +71,13 @@ void main() {
   });
 
   testWidgets('Saved user opens Home with classes from API', (tester) async {
-    await tester.pumpWidget(await buildApp({
-      'onboarding_seen': true,
-      'user_name': 'Aruzhan',
-      'user_email': 'a@mail.com',
-    }));
+    await tester.pumpWidget(
+      await buildApp({
+        'onboarding_seen': true,
+        'user_name': 'Aruzhan',
+        'user_email': 'a@mail.com',
+      }),
+    );
     await settle(tester);
 
     expect(find.text('Hello, Aruzhan!'), findsOneWidget);

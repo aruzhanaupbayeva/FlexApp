@@ -54,7 +54,9 @@ class _DetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final booking = context.watch<BookingsProvider>().bookingFor(item.id);
     final isFavorite = context.watch<FavoritesProvider>().isFavorite(item.id);
-    final trainer = context.watch<ClassesProvider>().trainerById(item.trainerId);
+    final trainer = context.watch<ClassesProvider>().trainerById(
+      item.trainerId,
+    );
     final secondary = Theme.of(context).colorScheme.onSurfaceVariant;
 
     return Scaffold(
@@ -118,13 +120,21 @@ class _DetailsView extends StatelessWidget {
                       const SizedBox(height: 18),
                       Row(
                         children: [
-                          _Stat(icon: Icons.schedule, value: '${item.durationMin}', label: 'min'),
+                          _Stat(
+                            icon: Icons.schedule,
+                            value: '${item.durationMin}',
+                            label: 'min',
+                          ),
                           _Stat(
                             icon: Icons.local_fire_department_outlined,
                             value: '${item.calories}',
                             label: 'kcal',
                           ),
-                          _Stat(icon: Icons.groups_outlined, value: '${item.spots}', label: 'spots'),
+                          _Stat(
+                            icon: Icons.groups_outlined,
+                            value: '${item.spots}',
+                            label: 'spots',
+                          ),
                           _Stat(
                             icon: Icons.signal_cellular_alt,
                             value: item.level.split(' ').first,
@@ -164,8 +174,11 @@ class _DetailsView extends StatelessWidget {
                               : Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Icon(Icons.star_rounded,
-                                        color: Colors.amber, size: 20),
+                                    const Icon(
+                                      Icons.star_rounded,
+                                      color: Colors.amber,
+                                      size: 20,
+                                    ),
                                     Text(trainer.rating.toStringAsFixed(1)),
                                   ],
                                 ),
@@ -174,7 +187,10 @@ class _DetailsView extends StatelessWidget {
                       const SizedBox(height: 20),
                       const Text(
                         'About This Class',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -186,7 +202,10 @@ class _DetailsView extends StatelessWidget {
                         const SizedBox(height: 20),
                         const Text(
                           "What You'll Gain",
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         const SizedBox(height: 10),
                         Wrap(
@@ -293,7 +312,10 @@ class _Stat extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 child: Text(
                   value,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
                 ),
               ),
               Text(

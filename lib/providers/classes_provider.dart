@@ -29,18 +29,22 @@ class ClassesProvider extends ChangeNotifier {
   List<MembershipPlan> get plans => List.unmodifiable(_plans);
 
   /// Categories for the filter chips on the Schedule screen.
-  List<String> get categories =>
-      ['All', ...{for (final c in _classes) c.category}];
+  List<String> get categories => [
+    'All',
+    ...{for (final c in _classes) c.category},
+  ];
 
   /// The list filtered by the search query (name, category or trainer).
   List<FitnessClass> get classes {
     if (_query.isEmpty) return _classes;
     final q = _query.toLowerCase();
     return _classes
-        .where((c) =>
-            c.name.toLowerCase().contains(q) ||
-            c.category.toLowerCase().contains(q) ||
-            c.trainer.toLowerCase().contains(q))
+        .where(
+          (c) =>
+              c.name.toLowerCase().contains(q) ||
+              c.category.toLowerCase().contains(q) ||
+              c.trainer.toLowerCase().contains(q),
+        )
         .toList();
   }
 

@@ -61,8 +61,9 @@ class ApiService {
 
   Future<List<dynamic>> _getList(String resource) async {
     try {
-      final response =
-          await _client.get(Uri.parse('$_baseUrl/$resource')).timeout(_timeout);
+      final response = await _client
+          .get(Uri.parse('$_baseUrl/$resource'))
+          .timeout(_timeout);
       if (response.statusCode == 200) {
         return jsonDecode(response.body) as List<dynamic>;
       }
@@ -71,8 +72,9 @@ class ApiService {
     }
 
     try {
-      final response =
-          await _client.get(Uri.parse(_mirrorUrl)).timeout(_timeout);
+      final response = await _client
+          .get(Uri.parse(_mirrorUrl))
+          .timeout(_timeout);
       if (response.statusCode != 200) {
         throw ApiException('Server error (${response.statusCode})');
       }

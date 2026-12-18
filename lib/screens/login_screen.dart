@@ -37,9 +37,8 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _comingSoon() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Coming soon')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Coming soon')));
   }
 
   @override
@@ -61,7 +60,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     const Text(
                       'Welcome Back',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -89,16 +91,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       obscureText: _hidePassword,
                       decoration: _decoration('Password', Icons.lock_outline)
                           .copyWith(
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _hidePassword
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                _hidePassword
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined,
+                              ),
+                              onPressed: () => setState(
+                                () => _hidePassword = !_hidePassword,
+                              ),
+                            ),
                           ),
-                          onPressed: () =>
-                              setState(() => _hidePassword = !_hidePassword),
-                        ),
-                      ),
                       onFieldSubmitted: (_) => _signIn(),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
@@ -140,7 +143,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                   color: Colors.white,
                                 ),
                               )
-                            : const Text('Sign In', style: TextStyle(fontSize: 16)),
+                            : const Text(
+                                'Sign In',
+                                style: TextStyle(fontSize: 16),
+                              ),
                       ),
                     ),
                     const SizedBox(height: 24),

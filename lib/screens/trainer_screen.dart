@@ -34,7 +34,10 @@ class TrainerScreen extends StatelessWidget {
       } else {
         body = const Center(child: Text('Trainer not found'));
       }
-      return Scaffold(appBar: AppBar(title: const Text('Trainer')), body: body);
+      return Scaffold(
+        appBar: AppBar(title: const Text('Trainer')),
+        body: body,
+      );
     }
 
     final classes = provider.allClasses
@@ -67,7 +70,10 @@ class TrainerScreen extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: 720),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                  child: _TrainerInfo(trainer: trainer, classCount: classes.length),
+                  child: _TrainerInfo(
+                    trainer: trainer,
+                    classCount: classes.length,
+                  ),
                 ),
               ),
             ),
@@ -188,7 +194,10 @@ class _InfoBox extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 value,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               Text(
                 label,

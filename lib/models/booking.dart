@@ -15,8 +15,7 @@ class Booking {
   }
 
   Map<String, dynamic> toJson() => {
-        'item': item.toJson(),
-        'date': date.toIso8601String(),
-      };
+    'item': item.toJson(),
+    'date': date.toIso8601String(),
+  };
 }
-

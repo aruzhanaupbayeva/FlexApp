@@ -29,7 +29,11 @@ class _Method {
 }
 
 const _methods = [
-  _Method('Kaspi.kz', 'Pay with Kaspi Gold', Icons.account_balance_wallet_outlined),
+  _Method(
+    'Kaspi.kz',
+    'Pay with Kaspi Gold',
+    Icons.account_balance_wallet_outlined,
+  ),
   _Method('Bank card', 'Visa •••• 4242', Icons.credit_card),
   _Method('Apple Pay', 'Fast and secure', Icons.phone_iphone),
 ];
@@ -149,7 +153,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           request.isMembership
                               ? 'Billed every ${request.plan!.period}'
                               : '${formatDate(request.date!)}, '
-                                  '${request.fitnessClass!.time}',
+                                    '${request.fitnessClass!.time}',
                           style: TextStyle(color: secondary),
                         ),
                         const Divider(height: 24),

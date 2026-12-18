@@ -16,10 +16,10 @@ class UserProvider extends ChangeNotifier {
   bool _onboardingSeen;
 
   UserProvider(this._storage, this._secure)
-      : _name = _storage.userName,
-        _email = _storage.userEmail,
-        _membership = _storage.membership,
-        _onboardingSeen = _storage.onboardingSeen;
+    : _name = _storage.userName,
+      _email = _storage.userEmail,
+      _membership = _storage.membership,
+      _onboardingSeen = _storage.onboardingSeen;
 
   String get name => _name ?? 'Athlete';
   String get email => _email ?? '';
@@ -44,8 +44,8 @@ class UserProvider extends ChangeNotifier {
     _name = name.trim();
     _email = email.trim();
     await _storage.saveUser(_name!, _email!);
-    _memberCard = await _secure.readMemberCard() ??
-        await _secure.createMemberCard();
+    _memberCard =
+        await _secure.readMemberCard() ?? await _secure.createMemberCard();
     notifyListeners();
   }
 

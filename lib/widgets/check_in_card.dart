@@ -93,7 +93,11 @@ class CheckInCard extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              const Icon(Icons.qr_code_scanner, size: 40, color: AppColors.purple),
+              const Icon(
+                Icons.qr_code_scanner,
+                size: 40,
+                color: AppColors.purple,
+              ),
               const SizedBox(width: 14),
               const Expanded(
                 child: Column(
@@ -101,7 +105,10 @@ class CheckInCard extends StatelessWidget {
                   children: [
                     Text(
                       'Enter the club',
-                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     SizedBox(height: 4),
                     Text('Scan the QR code at the reception to get a locker'),

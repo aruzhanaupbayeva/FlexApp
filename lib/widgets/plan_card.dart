@@ -52,7 +52,9 @@ class PlanCard extends StatelessWidget {
               Row(
                 children: [
                   Icon(
-                    highlighted ? Icons.workspace_premium : Icons.fitness_center,
+                    highlighted
+                        ? Icons.workspace_premium
+                        : Icons.fitness_center,
                     color: highlighted ? Colors.amber : AppColors.purple,
                   ),
                   const SizedBox(width: 8),

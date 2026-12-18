@@ -37,11 +37,18 @@ class BookingsScreen extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.event_busy, size: 64, color: AppColors.purple),
+                      const Icon(
+                        Icons.event_busy,
+                        size: 64,
+                        color: AppColors.purple,
+                      ),
                       const SizedBox(height: 12),
                       const Text(
                         'No bookings yet',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(height: 6),
                       const Text(
@@ -79,7 +86,8 @@ class BookingsScreen extends StatelessWidget {
                               ),
                               child: ListTile(
                                 contentPadding: const EdgeInsets.all(10),
-                                onTap: () => context.push('/product/${item.id}'),
+                                onTap: () =>
+                                    context.push('/product/${item.id}'),
                                 leading: SizedBox(
                                   width: 56,
                                   height: 56,
@@ -95,7 +103,9 @@ class BookingsScreen extends StatelessWidget {
                                   item.name,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(fontWeight: FontWeight.bold),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                                 subtitle: Text(
                                   '${formatDate(booking.date)}, ${item.time}\n'

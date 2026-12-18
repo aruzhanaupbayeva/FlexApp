@@ -4,11 +4,7 @@ class Locker {
   final int number;
   final bool isFree;
 
-  const Locker({
-    required this.id,
-    required this.number,
-    required this.isFree,
-  });
+  const Locker({required this.id, required this.number, required this.isFree});
 
   factory Locker.fromJson(Map<String, dynamic> json) {
     return Locker(

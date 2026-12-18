@@ -71,24 +71,24 @@ class FitnessClass {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'description': description,
-        'category': category,
-        'level': level,
-        'durationMin': durationMin,
-        'calories': calories,
-        'price': price,
-        'trainerId': trainerId,
-        'trainer': trainer,
-        'schedule': schedule,
-        'days': days,
-        'time': time,
-        'spots': spots,
-        'icon': icon,
-        'image': image,
-        'gains': gains,
-      };
+    'id': id,
+    'name': name,
+    'description': description,
+    'category': category,
+    'level': level,
+    'durationMin': durationMin,
+    'calories': calories,
+    'price': price,
+    'trainerId': trainerId,
+    'trainer': trainer,
+    'schedule': schedule,
+    'days': days,
+    'time': time,
+    'spots': spots,
+    'icon': icon,
+    'image': image,
+    'gains': gains,
+  };
 
   /// Is there this class on the given date?
   bool isOn(DateTime date) => days.isEmpty || days.contains(date.weekday);

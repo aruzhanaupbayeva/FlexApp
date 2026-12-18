@@ -153,7 +153,11 @@ class _SlideView extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        NetImage(url: slide.image, width: double.infinity, height: double.infinity),
+        NetImage(
+          url: slide.image,
+          width: double.infinity,
+          height: double.infinity,
+        ),
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(

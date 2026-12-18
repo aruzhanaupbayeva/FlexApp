@@ -70,9 +70,7 @@ class _ScanScreenState extends State<ScanScreen> {
           controller: textController,
           autofocus: true,
           textCapitalization: TextCapitalization.characters,
-          decoration: const InputDecoration(
-            hintText: 'FLEXAPP-CHECKIN-CLUB1',
-          ),
+          decoration: const InputDecoration(hintText: 'FLEXAPP-CHECKIN-CLUB1'),
         ),
         actions: [
           TextButton(
@@ -110,10 +108,7 @@ class _ScanScreenState extends State<ScanScreen> {
       ),
       body: Stack(
         children: [
-          MobileScanner(
-            controller: _controller,
-            onDetect: _onDetect,
-          ),
+          MobileScanner(controller: _controller, onDetect: _onDetect),
           Center(
             child: Container(
               width: 250,

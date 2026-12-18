@@ -22,8 +22,8 @@ class CheckInProvider extends ChangeNotifier {
   String? _error;
 
   CheckInProvider(this._api, this._storage)
-      : _lockerNumber = _storage.lockerNumber,
-        _checkedInAt = _storage.checkInTime;
+    : _lockerNumber = _storage.lockerNumber,
+      _checkedInAt = _storage.checkInTime;
 
   int? get lockerNumber => _lockerNumber;
   DateTime? get checkedInAt => _checkedInAt;

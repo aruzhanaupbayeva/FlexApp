@@ -16,9 +16,9 @@ class PaymentRequest {
   }) : plan = null;
 
   PaymentRequest.membership({required MembershipPlan this.plan})
-      : total = plan.price,
-        fitnessClass = null,
-        date = null;
+    : total = plan.price,
+      fitnessClass = null,
+      date = null;
 
   bool get isMembership => plan != null;
 

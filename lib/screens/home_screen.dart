@@ -258,7 +258,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           onTap: () => context.push('/memberships'),
                         ),
                       ),
-                      if (plan != provider.plans.last) const SizedBox(width: 12),
+                      if (plan != provider.plans.last)
+                        const SizedBox(width: 12),
                     ],
                   ],
                 ),

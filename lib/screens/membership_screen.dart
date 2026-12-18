@@ -33,7 +33,10 @@ class _MembershipScreenState extends State<MembershipScreen> {
     }
     // By default the popular plan is selected.
     if (selected == null && plans.isNotEmpty) {
-      selected = plans.firstWhere((p) => p.isPopular, orElse: () => plans.first);
+      selected = plans.firstWhere(
+        (p) => p.isPopular,
+        orElse: () => plans.first,
+      );
     }
 
     Widget body;
@@ -102,9 +105,9 @@ class _MembershipScreenState extends State<MembershipScreen> {
                     onPressed: isCurrent
                         ? null
                         : () => context.push(
-                              '/payment',
-                              extra: PaymentRequest.membership(plan: selected!),
-                            ),
+                            '/payment',
+                            extra: PaymentRequest.membership(plan: selected!),
+                          ),
                     child: Text(
                       isCurrent ? 'This is your plan' : 'Get ${selected.name}',
                       style: const TextStyle(fontSize: 16),

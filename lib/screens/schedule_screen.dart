@@ -34,11 +34,12 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     final width = MediaQuery.sizeOf(context).width;
     final horizontal = max(16.0, (width - 720) / 2);
 
-    final classes = provider.allClasses
-        .where((c) => c.isOn(_selectedDate))
-        .where((c) => _category == 'All' || c.category == _category)
-        .toList()
-      ..sort((a, b) => a.time.compareTo(b.time));
+    final classes =
+        provider.allClasses
+            .where((c) => c.isOn(_selectedDate))
+            .where((c) => _category == 'All' || c.category == _category)
+            .toList()
+          ..sort((a, b) => a.time.compareTo(b.time));
 
     return Scaffold(
       appBar: AppBar(title: const Text('Class Schedule'), centerTitle: true),
@@ -154,7 +155,9 @@ class _DayChip extends StatelessWidget {
       child: Container(
         width: 58,
         decoration: BoxDecoration(
-          color: selected ? AppColors.purple : Theme.of(context).cardTheme.color,
+          color: selected
+              ? AppColors.purple
+              : Theme.of(context).cardTheme.color,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -216,8 +219,10 @@ class _ScheduleCard extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.purple.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(10),

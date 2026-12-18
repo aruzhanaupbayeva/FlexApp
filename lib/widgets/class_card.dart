@@ -66,7 +66,10 @@ class ClassCard extends StatelessWidget {
                       spacing: 10,
                       runSpacing: 4,
                       children: [
-                        _Meta(icon: Icons.schedule, text: '${item.durationMin} min'),
+                        _Meta(
+                          icon: Icons.schedule,
+                          text: '${item.durationMin} min',
+                        ),
                         _Meta(
                           icon: Icons.local_fire_department_outlined,
                           text: '${item.calories} kcal',

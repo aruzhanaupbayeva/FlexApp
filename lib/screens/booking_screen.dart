@@ -121,7 +121,10 @@ class _BookingScreenState extends State<BookingScreen> {
                   child: Column(
                     children: [
                       ListTile(
-                        leading: const Icon(Icons.calendar_today, color: AppColors.purple),
+                        leading: const Icon(
+                          Icons.calendar_today,
+                          color: AppColors.purple,
+                        ),
                         title: const Text('Date'),
                         subtitle: Text(formatDate(_date!)),
                         trailing: TextButton(
@@ -130,17 +133,26 @@ class _BookingScreenState extends State<BookingScreen> {
                         ),
                       ),
                       ListTile(
-                        leading: const Icon(Icons.schedule, color: AppColors.purple),
+                        leading: const Icon(
+                          Icons.schedule,
+                          color: AppColors.purple,
+                        ),
                         title: const Text('Time'),
                         subtitle: Text(item.time),
                       ),
                       ListTile(
-                        leading: const Icon(Icons.person_outline, color: AppColors.purple),
+                        leading: const Icon(
+                          Icons.person_outline,
+                          color: AppColors.purple,
+                        ),
                         title: const Text('Trainer'),
                         subtitle: Text(item.trainer),
                       ),
                       const ListTile(
-                        leading: Icon(Icons.location_on_outlined, color: AppColors.purple),
+                        leading: Icon(
+                          Icons.location_on_outlined,
+                          color: AppColors.purple,
+                        ),
                         title: Text('Location'),
                         subtitle: Text('Flex Fitness Club, Almaty'),
                       ),

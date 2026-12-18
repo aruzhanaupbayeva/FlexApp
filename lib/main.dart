@@ -66,9 +66,7 @@ class _FlexAppState extends State<FlexApp> {
         ChangeNotifierProvider(
           create: (_) => ClassesProvider(widget.api)..load(),
         ),
-        ChangeNotifierProvider(
-          create: (_) => BookingsProvider(widget.storage),
-        ),
+        ChangeNotifierProvider(create: (_) => BookingsProvider(widget.storage)),
         ChangeNotifierProvider(
           create: (_) => FavoritesProvider(widget.storage),
         ),

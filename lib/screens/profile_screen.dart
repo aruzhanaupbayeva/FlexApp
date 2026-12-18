@@ -190,7 +190,9 @@ class ProfileScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           ListTile(
-                            leading: const Icon(Icons.workspace_premium_outlined),
+                            leading: const Icon(
+                              Icons.workspace_premium_outlined,
+                            ),
                             title: const Text('Membership'),
                             subtitle: Text(user.membership ?? 'Choose a plan'),
                             trailing: const Icon(Icons.chevron_right),
@@ -266,28 +268,28 @@ class _StatBox extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          child: Column(
-            children: [
-              Icon(icon, color: AppColors.purple, size: 22),
-              const SizedBox(height: 4),
-              Text(
-                value,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.purple,
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Column(
+              children: [
+                Icon(icon, color: AppColors.purple, size: 22),
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.purple,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                label,
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                const SizedBox(height: 4),
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
           ),
         ),
       ),

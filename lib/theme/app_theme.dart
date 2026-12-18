@@ -26,34 +26,30 @@ class AppTheme {
   AppTheme._();
 
   static ThemeData get dark => ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.dark,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.purple,
-          brightness: Brightness.dark,
-        ).copyWith(
-          primary: AppColors.purple,
-          surface: AppColors.darkBackground,
-        ),
-        scaffoldBackgroundColor: AppColors.darkBackground,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: AppColors.darkBackground,
-          surfaceTintColor: Colors.transparent,
-        ),
-        cardTheme: const CardThemeData(color: AppColors.darkCard),
-      );
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: AppColors.purple,
+      brightness: Brightness.dark,
+    ).copyWith(primary: AppColors.purple, surface: AppColors.darkBackground),
+    scaffoldBackgroundColor: AppColors.darkBackground,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: AppColors.darkBackground,
+      surfaceTintColor: Colors.transparent,
+    ),
+    cardTheme: const CardThemeData(color: AppColors.darkCard),
+  );
 
   static ThemeData get light => ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.light,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.purple,
-        ).copyWith(primary: AppColors.purple),
-        scaffoldBackgroundColor: AppColors.lightBackground,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: AppColors.lightBackground,
-          surfaceTintColor: Colors.transparent,
-        ),
-        cardTheme: const CardThemeData(color: Colors.white),
-      );
+    useMaterial3: true,
+    brightness: Brightness.light,
+    colorScheme: ColorScheme.fromSeed(seedColor: AppColors.purple)
+        .copyWith(primary: AppColors.purple),
+    scaffoldBackgroundColor: AppColors.lightBackground,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: AppColors.lightBackground,
+      surfaceTintColor: Colors.transparent,
+    ),
+    cardTheme: const CardThemeData(color: Colors.white),
+  );
 }

@@ -40,13 +40,18 @@ class SuccessScreen extends StatelessWidget {
                         gradient: AppColors.brandGradient,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.check_rounded,
-                          size: 64, color: Colors.white),
+                      child: const Icon(
+                        Icons.check_rounded,
+                        size: 64,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    isMembership ? 'Membership Activated!' : 'Booking Successful!',
+                    isMembership
+                        ? 'Membership Activated!'
+                        : 'Booking Successful!',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 26,
@@ -79,7 +84,11 @@ class SuccessScreen extends StatelessWidget {
                           ],
                           _Row('Payment', result.method),
                           const Divider(height: 24),
-                          _Row('Total paid', formatTenge(request.total), bold: true),
+                          _Row(
+                            'Total paid',
+                            formatTenge(request.total),
+                            bold: true,
+                          ),
                         ],
                       ),
                     ),

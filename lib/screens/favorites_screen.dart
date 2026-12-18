@@ -28,7 +28,11 @@ class FavoritesScreen extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.favorite_border, size: 64, color: Colors.pinkAccent),
+              const Icon(
+                Icons.favorite_border,
+                size: 64,
+                color: Colors.pinkAccent,
+              ),
               const SizedBox(height: 12),
               const Text(
                 'No favorites yet',
@@ -41,7 +45,9 @@ class FavoritesScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: AppColors.purple),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.purple,
+                ),
                 onPressed: () => context.go('/'),
                 child: const Text('Explore Classes'),
               ),
