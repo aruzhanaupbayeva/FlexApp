@@ -1,6 +1,9 @@
 
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../providers/user_provider.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -21,7 +24,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   bool _acceptTerms = false;
   bool _submitted = false;
 
-  String _selectedRole = 'Student';
+  String _selectedGoal = 'Stay healthy';
 
   @override
   void dispose() {
@@ -32,54 +35,46 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     super.dispose();
   }
 
-  
-  void _register() {
+  Future<void> _register() async {
     setState(() {
       _submitted = true;
     });
 
-    if (_formKey.currentState!.validate() && _acceptTerms) {
-      print('Full Name: ${_nameController.text}');
-      print('Email: ${_emailController.text}');
-      print('Password: ${_passwordController.text}');
-      print('Role: $_selectedRole');
-      print('Terms accepted: $_acceptTerms');
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Registration successful!'),
-          duration: Duration(seconds: 1),
-        ),
-      );
-
-      Future.delayed(const Duration(seconds: 1), () {
-        if (!mounted) return;
-
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const HomeScreen(),
-          ),
-        );
-      });
-    } else if (!_acceptTerms) {
+    final isValid = _formKey.currentState!.validate();
+    if (!_acceptTerms) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please accept the Terms and Conditions.'),
         ),
       );
+      return;
     }
+    if (!isValid) return;
+
+    // The password is NOT saved anywhere — only name and email.
+    // After register() the router opens Home automatically.
+    await context.read<UserProvider>().register(
+          _nameController.text,
+          _emailController.text,
+        );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('User Registration'),
+        title: const Text('Create Account'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => context.go('/login'),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-        child: Form(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Form(
           key: _formKey,
           autovalidateMode: AutovalidateMode.onUserInteraction,
           child: Column(
@@ -191,25 +186,25 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
               const SizedBox(height: 16),
 
-              // User Role
-                DropdownButtonFormField<String>(
-                initialValue: _selectedRole,
+              // Fitness goal
+              DropdownButtonFormField<String>(
+                initialValue: _selectedGoal,
                 decoration: const InputDecoration(
-                  labelText: 'Select User Role',
+                  labelText: 'Your Fitness Goal',
                   border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.work),
+                  prefixIcon: Icon(Icons.flag_outlined),
                 ),
-                items: ['Student', 'Teacher', 'Developer']
-                    .map((role) {
+                items: ['Stay healthy', 'Lose weight', 'Build muscle']
+                    .map((goal) {
                   return DropdownMenuItem(
-                    value: role,
-                    child: Text(role),
+                    value: goal,
+                    child: Text(goal),
                   );
                 }).toList(),
                 onChanged: (value) {
                   if (value != null) {
                     setState(() {
-                      _selectedRole = value;
+                      _selectedGoal = value;
                     });
                   }
                 },
@@ -254,7 +249,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   style: TextStyle(fontSize: 18),
                 ),
               ),
+
+              const SizedBox(height: 12),
+              TextButton(
+                onPressed: () => context.go('/login'),
+                child: const Text('Already have an account? Sign In'),
+              ),
             ],
+          ),
+        ),
           ),
         ),
       ),
