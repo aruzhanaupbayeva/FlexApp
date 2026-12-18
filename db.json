@@ -1,0 +1,106 @@
+{
+  "classes": [
+    {
+      "id": 1, "name": "Morning Yoga Flow", "category": "Yoga", "level": "Beginner",
+      "description": "Gentle flow to wake up your body, improve flexibility and calm your mind",
+      "durationMin": 45, "calories": 180, "price": 3000, "spots": 12,
+      "trainerId": 1, "trainer": "Aigerim S.", "days": [1, 3, 5], "time": "08:00",
+      "schedule": "Mon, Wed, Fri 08:00", "icon": "yoga",
+      "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b",
+      "gains": ["Flexibility", "Balance", "Less stress", "Better posture"]
+    },
+    {
+      "id": 2, "name": "CrossFit HIIT", "category": "Strength", "level": "Advanced",
+      "description": "High-intensity functional training with ropes, kettlebells and boxes",
+      "durationMin": 60, "calories": 650, "price": 4500.5, "spots": 8,
+      "trainerId": 2, "trainer": "Daniyar K.", "days": [2, 4, 6], "time": "19:00",
+      "schedule": "Tue, Thu, Sat 19:00", "icon": "crossfit",
+      "image": "https://images.unsplash.com/photo-1599058917212-d750089bc07e",
+      "gains": ["Strength", "Endurance", "Fat burn", "Power"]
+    },
+    {
+      "id": 3, "name": "Cardio Blast", "category": "Cardio", "level": "All levels",
+      "description": "Treadmill and interval cardio session to boost your stamina",
+      "durationMin": 30, "calories": 350, "price": 2500, "spots": 20,
+      "trainerId": 3, "trainer": "Madina T.", "days": [1, 2, 3, 4, 5, 6, 7], "time": "18:00",
+      "schedule": "Every day 18:00", "icon": "cardio",
+      "image": "https://images.unsplash.com/photo-1633394782240-f81aba3f850d",
+      "gains": ["Stamina", "Heart health", "Fat burn"]
+    },
+    {
+      "id": 4, "name": "Boxing", "category": "Combat", "level": "Intermediate",
+      "description": "Technique, speed and power. Gloves are provided by the club",
+      "durationMin": 60, "calories": 600, "price": 4000, "spots": 10,
+      "trainerId": 4, "trainer": "Arman B.", "days": [1, 3], "time": "20:00",
+      "schedule": "Mon, Wed 20:00", "icon": "boxing",
+      "image": "https://images.unsplash.com/photo-1517438322307-e67111335449",
+      "gains": ["Speed", "Coordination", "Self-defense", "Confidence"]
+    },
+    {
+      "id": 5, "name": "Aqua Fitness", "category": "Pool", "level": "All levels",
+      "description": "Low-impact workout in the pool, great for joints and recovery",
+      "durationMin": 45, "calories": 300, "price": 3500, "spots": 15,
+      "trainerId": 3, "trainer": "Madina T.", "days": [2, 6], "time": "10:00",
+      "schedule": "Tue, Sat 10:00", "icon": "swim",
+      "image": "https://images.unsplash.com/photo-1530549387789-4c1017266635",
+      "gains": ["Recovery", "Healthy joints", "Endurance"]
+    },
+    {
+      "id": 6, "name": "Indoor Cycling", "category": "Cardio", "level": "Intermediate",
+      "description": "Group ride with music. Burn calories and build leg strength",
+      "durationMin": 50, "calories": 500, "price": 3000, "spots": 18,
+      "trainerId": 2, "trainer": "Daniyar K.", "days": [4, 7], "time": "09:00",
+      "schedule": "Thu, Sun 09:00", "icon": "cycle",
+      "image": "https://images.unsplash.com/photo-1520877880798-5ee004e3f11e",
+      "gains": ["Leg strength", "Stamina", "Fat burn"]
+    },
+    {
+      "id": 7, "name": "Zumba Dance", "category": "Dance", "level": "Beginner",
+      "description": "Fun dance workout with latin rhythms for any fitness level",
+      "durationMin": 55, "calories": 450, "price": 2800, "spots": 25,
+      "trainerId": 1, "trainer": "Aigerim S.", "days": [5], "time": "19:30",
+      "schedule": "Fri 19:30", "icon": "dance",
+      "image": "https://images.unsplash.com/photo-1524594152303-9fd13543fe6e",
+      "gains": ["Good mood", "Coordination", "Fat burn"]
+    },
+    {
+      "id": 8, "name": "Power Lifting", "category": "Strength", "level": "Advanced",
+      "description": "Squat, bench press and deadlift with a coach controlling technique",
+      "durationMin": 75, "calories": 400, "price": 5000, "spots": 6,
+      "trainerId": 4, "trainer": "Arman B.", "days": [6], "time": "12:00",
+      "schedule": "Sat 12:00", "icon": "fitness",
+      "image": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438",
+      "gains": ["Max strength", "Muscle", "Technique"]
+    }
+  ],
+  "trainers": [
+    { "id": 1, "name": "Aigerim S.", "specialty": "Yoga & Dance", "rating": 4.9, "experienceYears": 6,
+      "image": "https://images.unsplash.com/photo-1548690312-e3b507d8c110" },
+    { "id": 2, "name": "Daniyar K.", "specialty": "CrossFit & Cycling", "rating": 4.8, "experienceYears": 8,
+      "image": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e" },
+    { "id": 3, "name": "Madina T.", "specialty": "Cardio & Aqua", "rating": 4.7, "experienceYears": 5,
+      "image": "https://images.unsplash.com/photo-1594381898411-846e7d193883" },
+    { "id": 4, "name": "Arman B.", "specialty": "Boxing & Lifting", "rating": 5, "experienceYears": 10,
+      "image": "https://images.unsplash.com/photo-1604480133435-25b86862d276" }
+  ],
+  "memberships": [
+    { "id": 1, "name": "Basic", "price": 9990, "period": "month", "isPopular": false,
+      "features": ["Gym access 07:00–23:00", "2 group classes per week", "Locker room", "Free fitness test"] },
+    { "id": 2, "name": "Premium", "price": 14990, "period": "month", "isPopular": true,
+      "features": ["24/7 gym access", "Unlimited group classes", "Pool & sauna", "Personal locker", "1 personal training"] }
+  ],
+  "lockers": [
+    { "id": 1, "number": 101, "isFree": true },
+    { "id": 2, "number": 102, "isFree": false },
+    { "id": 3, "number": 103, "isFree": true },
+    { "id": 4, "number": 104, "isFree": true },
+    { "id": 5, "number": 105, "isFree": false },
+    { "id": 6, "number": 106, "isFree": true },
+    { "id": 7, "number": 107, "isFree": true },
+    { "id": 8, "number": 108, "isFree": false },
+    { "id": 9, "number": 109, "isFree": true },
+    { "id": 10, "number": 110, "isFree": true },
+    { "id": 11, "number": 111, "isFree": true },
+    { "id": 12, "number": 112, "isFree": false }
+  ]
+}
