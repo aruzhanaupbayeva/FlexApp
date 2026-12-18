@@ -22,6 +22,12 @@ and instantly see their locker number.
 | Search | Real-time search with 400 ms debounce |
 | Branding | Custom app icon and splash screen (`flutter_native_splash`) |
 
+## Screenshots
+
+| Home | Class details | Schedule | Profile |
+|---|---|---|---|
+| ![Home](docs/screenshots/home.png) | ![Class details](docs/screenshots/details.png) | ![Schedule](docs/screenshots/schedule.png) | ![Profile](docs/screenshots/profile.png) |
+
 ## Project structure
 
 ```
